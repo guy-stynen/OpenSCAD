@@ -1,0 +1,29 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "New set 1": {
+            "$fn": "48",
+            "cable_notch_d": "12",
+            "cable_notch_h": "14",
+            "cable_notch_w": "18",
+            "card_pocket_depth": "48",
+            "card_slot_clearance": "2.5",
+            "card_slot_gap": "0",
+            "coin_ramp_rise": "15",
+            "coin_well_d": "44",
+            "coin_well_w": "44",
+            "corner_r": "5",
+            "divider": "1.8",
+            "floor_t": "2.2000000000000002",
+            "lip_inset_from_ends": "8",
+            "lip_overhang": "4",
+            "lip_thickness": "2.3999999999999999",
+            "overall_h": "55",
+            "overall_l": "145",
+            "overall_w": "167",
+            "pen_trough_clearance": "2",
+            "pen_trough_w": "14",
+            "wall": "2"
+        }
+    }
+}
