@@ -109,18 +109,18 @@ If gears feel tight, increase `backlash` (try `0.55`) and reprint — Adventurer
 
 Map: [`sleutelhanger_kr/`](sleutelhanger_kr/)
 
-Modern rond medaillon met verhoogde **frontale mountainbiker** (helm, gebogen armen, breed stuur, romp, knieën naast voorband/vork), subtiele rand en stevig sleutelringoog.
-Afmetingen **32 × 39,5 × 4 mm** (rond lichaam Ø **32 mm**, totale hoogte 39,5 mm), gat **4,8 mm**.
+Modern rond medaillon met een verhoogde, gestileerde **mountainbiker in vooraanzicht** (naar de kijker toe): XC-helm met ventilatiesleuven, zonnebril, afgeronde schouders, ellebogen naar buiten met handen op een breed recht stuur, korte broek en kuiten schuin naar binnen naar platformpedalen, smalle voorband met vork en kroon. Subtiele rand en stevig sleutelringoog.
+Afmetingen **32 × 39,5 × 4 mm** (rond lichaam Ø **32 mm**, totale hoogte 39,5 mm), gat **4,8 mm**; basis 3,2 mm + reliëf 0,8 mm, negatieve contouren 0,65 mm.
 
-- Printen: plat op de platte achterkant, **geen support**, PLA, laag **0,2 mm**, **3 wanden**
+- Printen: plat op de platte achterkant, **geen support**, PLA, laag **0,2 mm**, **3 wanden**, 0,4 mm nozzle
 - Tip: optionele filamentwissel op **3,2 mm** voor contrast op icoon/rand
-- Digitaal gecontroleerd (watertight, één component); **niet fysiek testgeprint**
+- Digitaal gecontroleerd (OpenSCAD 2021.01, watertight, één component); **niet fysiek testgeprint**
 
-Bestanden: `sleutelhanger_kr.scad`, `sleutelhanger_kr.stl`, `preview_top_mtb_front_v1.png`, `preview_persp_mtb_front_v1.png`
+Bestanden: `sleutelhanger_kr.scad` (gebruikt `include <rider_v5.scad>` uit dezelfde map), `rider_v5.scad`, `sleutelhanger_kr.stl`, `preview_top_mtb_front_v6.png`, `preview_persp_mtb_front_v6.png`
 
-![MTB front top](sleutelhanger_kr/preview_top_mtb_front_v1.png)
+![MTB front top](sleutelhanger_kr/preview_top_mtb_front_v6.png)
 
-![MTB front perspectief](sleutelhanger_kr/preview_persp_mtb_front_v1.png)
+![MTB front perspectief](sleutelhanger_kr/preview_persp_mtb_front_v6.png)
 
 ## LEGO achtbaan-looping
 
