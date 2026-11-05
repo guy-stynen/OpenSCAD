@@ -105,22 +105,22 @@ If gears feel tight, increase `backlash` (try `0.55`) and reprint — Adventurer
 
 ![Preview](sleutelhanger/preview.png)
 
-## Sleutelhanger fietstandwiel (rond medaillon)
+## Sleutelhanger mountainbiker frontaal (rond medaillon)
 
 Map: [`sleutelhanger_kr/`](sleutelhanger_kr/)
 
-Modern rond medaillon met verhoogd **fietstandwiel** (kettingblad: afgeronde tanden, 5 spaken, naaf met asgat-grafiek), subtiele rand en stevig sleutelringoog.
+Modern rond medaillon met verhoogde **frontale mountainbiker** (helm, gebogen armen, breed stuur, romp, knieën naast voorband/vork), subtiele rand en stevig sleutelringoog.
 Afmetingen **32 × 39,5 × 4 mm** (rond lichaam Ø **32 mm**, totale hoogte 39,5 mm), gat **4,8 mm**.
 
 - Printen: plat op de platte achterkant, **geen support**, PLA, laag **0,2 mm**, **3 wanden**
-- Tip: optionele filamentwissel op **3,2 mm** voor contrast op tandwiel/rand
+- Tip: optionele filamentwissel op **3,2 mm** voor contrast op icoon/rand
 - Digitaal gecontroleerd (watertight, één component); **niet fysiek testgeprint**
 
-Bestanden: `sleutelhanger_kr.scad`, `sleutelhanger_kr.stl`, `preview_top_chainring_v1.png`, `preview_persp_chainring_v1.png`
+Bestanden: `sleutelhanger_kr.scad`, `sleutelhanger_kr.stl`, `preview_top_mtb_front_v1.png`, `preview_persp_mtb_front_v1.png`
 
-![Tandwiel top](sleutelhanger_kr/preview_top_chainring_v1.png)
+![MTB front top](sleutelhanger_kr/preview_top_mtb_front_v1.png)
 
-![Tandwiel perspectief](sleutelhanger_kr/preview_persp_chainring_v1.png)
+![MTB front perspectief](sleutelhanger_kr/preview_persp_mtb_front_v1.png)
 
 ## LEGO achtbaan-looping
 

@@ -1,43 +1,33 @@
 // ============================================================================
-//  Sleutelhanger — modern rond medaillon met fietstandwiel
+//  Sleutelhanger — modern rond medaillon met frontale mountainbiker
 //  Ontwerp voor Guy Stynen · FlashForge Adventurer 4 · PLA · 0.4 mm nozzle
 //  Ronde medaille 32 mm, totale hoogte 39.5 mm, max. dikte 4 mm.
-//  Verhoogd fietstandwiel (kettingblad) + subtiele rand (0.8 mm) op platte basis (3.2 mm).
+//  Verhoogde frontale MTB-icoon + subtiele rand (0.8 mm) op platte basis (3.2 mm).
 //  Printoriëntatie: plat op de achterkant, geen support.
-//  Tip: pauzeer op 3.2 mm en wissel filamentkleur voor contrast op tandwiel/rand.
+//  Tip: pauzeer op 3.2 mm en wissel filamentkleur voor contrast op icoon/rand.
 // ============================================================================
 
 /* [Afmetingen] */
-diameter        = 32;     // medaillon diameter (mm)
-base_h          = 3.2;    // platte basis (mm)
-relief_h        = 0.8;    // hoogte tandwiel + rand (mm)
-rim_w           = 1.5;    // breedte verhoogde rand (mm)
-chamfer         = 0.45;   // lichte afschuining buitenrand top (mm)
+diameter        = 32;
+base_h          = 3.2;
+relief_h        = 0.8;
+rim_w           = 1.5;
+chamfer         = 0.45;
 
 /* [Sleutelring-oog] */
-hole_d          = 4.8;    // gat voor sleutelring (mm)
-eye_wall        = 2.6;    // minimale wand rond gat (mm)
-eye_cy          = 18.5;   // Y-centrum van het oog t.o.v. medailloncentrum
+hole_d          = 4.8;
+eye_wall        = 2.6;
+eye_cy          = 18.5;
 
-/* [Fietstandwiel / kettingblad] */
-cr_tip_r        = 11.6;   // straal tot tandpunten (mm)
-cr_tooth_h      = 1.35;   // tandhoogte (mm)
-cr_teeth        = 20;     // aantal tanden (herkenbaar kettingblad)
-cr_ring_w       = 2.1;    // radiale breedte van de tandring (mm)
-cr_arms         = 5;      // spaken / spider-armen
-cr_arm_w        = 1.9;    // breedte arm in het midden (mm) — >= 0.8
-cr_hub_or       = 3.9;    // buitenstraal naaf (mm)
-cr_hub_ir       = 1.55;   // grafisch asgat in relief (mm); niet doorheen de sleutelhanger
-cr_arm_offset   = 18;     // rotatieoffset armen t.o.v. tanden (deg)
+/* [Frontale MTB-icoon — minimale features ~0.9+ mm] */
+sw              = 1.15;
+sw_h            = 1.45;
 
 /* [Kwaliteit] */
 $fn = 96;
 
 eye_outer_d = hole_d + 2 * eye_wall;
 total_h     = base_h + relief_h;
-
-cr_root_r   = cr_tip_r - cr_tooth_h;
-cr_inner_r  = cr_root_r - cr_ring_w;
 
 module body_2d() {
     hull() {
@@ -53,63 +43,117 @@ module rim_2d() {
     }
 }
 
-// Afgeronde kettingblad-tand (moderne look, printvriendelijk)
-module chainring_tooth_2d() {
-    tip_w   = 0.95;   // half-breedte nabij tip vóór afronding
-    base_w  = 1.55;   // half-breedte aan de wortel
+module blob(p, d) translate(p) circle(d = d, $fn = 32);
+module stroke(a, b, w) hull() { blob(a, w); blob(b, w); }
+
+// Gevulde trapezium-achtige schouder/romp-silhouet (frontaal, gebogen)
+module rider_body_2d() {
+    // Schouderblok
     hull() {
-        translate([cr_root_r - 0.15, 0])
-            square([0.3, 2 * base_w], center = true);
-        translate([cr_tip_r - 0.45,  tip_w * 0.35])
-            circle(d = 0.85, $fn = 20);
-        translate([cr_tip_r - 0.45, -tip_w * 0.35])
-            circle(d = 0.85, $fn = 20);
-        translate([cr_tip_r - 0.15, 0])
-            circle(d = 0.7, $fn = 20);
+        blob([-5.2, 6.0], 2.4);
+        blob([ 5.2, 6.0], 2.4);
+        blob([-2.4, 3.6], 2.0);
+        blob([ 2.4, 3.6], 2.0);
+    }
+    // Romp naar heup
+    hull() {
+        blob([-2.2, 3.8], 1.9);
+        blob([ 2.2, 3.8], 1.9);
+        blob([-1.5, 0.4], 1.7);
+        blob([ 1.5, 0.4], 1.7);
+        blob([0, -0.2], 1.8);
     }
 }
 
-module chainring_arms_2d() {
-    for (i = [0 : cr_arms - 1])
-        rotate(i * 360 / cr_arms + cr_arm_offset)
-            hull() {
-                translate([cr_hub_or * 0.35, 0])
-                    circle(d = cr_arm_w, $fn = 28);
-                // iets bredere aansluiting op de ring (spider-flens)
-                translate([cr_inner_r - 0.05, 0])
-                    circle(d = cr_arm_w + 0.45, $fn = 28);
-            }
-}
+module mtb_front_2d() {
+    // Ankers
+    helm_c = [0, 8.7];
+    bar_y  = 2.35;
+    bar_l  = [-8.6, bar_y];
+    bar_r  = [ 8.6, bar_y];
+    el_l   = [-6.8, 4.2];
+    el_r   = [ 6.8, 4.2];
+    sh_l   = [-5.0, 5.8];
+    sh_r   = [ 5.0, 5.8];
+    hip    = [0, 0.0];
+    kn_l   = [-4.0, -2.8];
+    kn_r   = [ 4.0, -2.8];
+    ft_l   = [-2.5, -6.6];
+    ft_r   = [ 2.5, -6.6];
+    wh_c   = [0, -5.15];
 
-// Herkenbaar fietstandwiel: getande ring + 5 armen + naaf met asgat-grafiek
-module chainring_2d() {
     difference() {
         union() {
-            // Getande buitenring (hol vanbinnen → armen zichtbaar)
-            difference() {
-                union() {
-                    circle(r = cr_root_r, $fn = 96);
-                    for (i = [0 : cr_teeth - 1])
-                        rotate(i * 360 / cr_teeth)
-                            chainring_tooth_2d();
-                }
-                circle(r = cr_inner_r, $fn = 72);
+            // ===== RIDER =====
+            // Helm met volume
+            translate(helm_c) scale([1.12, 0.95])
+                circle(d = 6.0, $fn = 40);
+            // Helmklep / vizier
+            hull() {
+                blob([-2.1, helm_c[1] - 1.9], 1.3);
+                blob([ 2.1, helm_c[1] - 1.9], 1.3);
+                blob([0, helm_c[1] - 2.5], 1.1);
             }
-            // Vijf spider-armen
-            chainring_arms_2d();
-            // Centrale naaf
-            circle(r = cr_hub_or, $fn = 48);
+
+            rider_body_2d();
+
+            // Gebogen armen naar breed stuur (duidelijk los van romp)
+            stroke(sh_l, el_l, sw);
+            stroke(el_l, bar_l, sw);
+            stroke(sh_r, el_r, sw);
+            stroke(el_r, bar_r, sw);
+            blob(el_l, 1.6);
+            blob(el_r, 1.6);
+
+            // Knieën + onderbenen naast band
+            blob(kn_l, 2.3);
+            blob(kn_r, 2.3);
+            stroke(hip + [-1.0, 0.2], kn_l, sw);
+            stroke(hip + [ 1.0, 0.2], kn_r, sw);
+            stroke(kn_l, ft_l, sw);
+            stroke(kn_r, ft_r, sw);
+            blob(ft_l, 1.35);
+            blob(ft_r, 1.35);
+
+            // ===== BIKE =====
+            // Breed MTB-stuur + grips
+            stroke(bar_l, bar_r, sw_h);
+            blob(bar_l, 1.75);
+            blob(bar_r, 1.75);
+            // Stuurpen
+            stroke([0, bar_y], [0, 0.6], sw);
+
+            // Vorkkroon + benen (tot aan naaf; band blijft rond leesbaar)
+            stroke([-1.85, 0.85], [1.85, 0.85], sw);
+            stroke([-1.85, 0.85], [-1.85, wh_c[1]], sw);
+            stroke([ 1.85, 0.85], [ 1.85, wh_c[1]], sw);
+
+            // Voorband (duidelijke ronde ring) + naaf + kruisspaken
+            difference() {
+                translate(wh_c) circle(d = 6.4, $fn = 52);
+                translate(wh_c) circle(d = 3.9, $fn = 44);
+            }
+            translate(wh_c) {
+                circle(d = 1.7, $fn = 24);
+                square([3.4, 1.1], center = true);
+                square([1.1, 3.4], center = true);
+            }
         }
-        // Grafisch asgat (alleen relief; basis blijft dicht)
-        circle(r = cr_hub_ir, $fn = 36);
+
+        // Gezicht / helmvenster
+        translate([0, helm_c[1] - 0.25])
+            circle(d = 2.35, $fn = 28);
+
+        // Lichte oksel-negatieven zodat armen los van romp lezen
+        blob([-3.2, 4.5], 1.0);
+        blob([ 3.2, 4.5], 1.0);
     }
 }
 
-module chainring_relief_2d() {
-    // Binnen de medaillon-rand houden
+module mtb_relief_2d() {
     intersection() {
-        circle(d = diameter - 2 * rim_w - 0.7);
-        chainring_2d();
+        circle(d = diameter - 2 * rim_w - 0.6);
+        mtb_front_2d();
     }
 }
 
@@ -135,35 +179,24 @@ module top_chamfer() {
 module sleutelhanger_kr() {
     difference() {
         union() {
-            // Basis + oog
             color("SteelBlue")
                 linear_extrude(height = base_h, convexity = 4)
                     body_2d();
-
-            // Verhoogde rand
             color("LightSteelBlue")
                 translate([0, 0, base_h])
                     linear_extrude(height = relief_h, convexity = 4)
                         rim_2d();
-
-            // Verhoogd fietstandwiel
             color("WhiteSmoke")
                 translate([0, 0, base_h])
-                    linear_extrude(height = relief_h, convexity = 12)
-                        chainring_relief_2d();
-
-            // Oog-top op volle dikte
+                    linear_extrude(height = relief_h, convexity = 16)
+                        mtb_relief_2d();
             color("SteelBlue")
                 translate([0, 0, base_h])
                     linear_extrude(height = relief_h, convexity = 4)
                         eye_cap_2d();
         }
-
-        // Sleutelringgat
         translate([0, eye_cy, -0.2])
             cylinder(d = hole_d, h = total_h + 0.5, $fn = 48);
-
-        // Subtiele top-chamfer medaillon
         top_chamfer();
     }
 }
