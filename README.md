@@ -105,6 +105,23 @@ If gears feel tight, increase `backlash` (try `0.55`) and reprint — Adventurer
 
 ![Preview](sleutelhanger/preview.png)
 
+## Sleutelhanger KR (rond medaillon)
+
+Map: [`sleutelhanger_kr/`](sleutelhanger_kr/)
+
+Modern rond **KR**-medaillon met verhoogde letters (Archivo Black), subtiele rand en stevig sleutelringoog.
+Afmetingen **32 × 39,5 × 4 mm** (rond lichaam Ø **32 mm**, totale hoogte 39,5 mm), gat **4,8 mm**.
+
+- Printen: plat op de platte achterkant, **geen support**, PLA, laag **0,2 mm**, **3 wanden**
+- Tip: optionele filamentwissel op **3,2 mm** voor contrast op letters/rand
+- Digitaal gecontroleerd (watertight, één component); **niet fysiek testgeprint**
+
+Bestanden: `sleutelhanger_kr.scad`, `sleutelhanger_kr.stl`, `preview_top.png`, `preview_persp.png`
+
+![KR top](sleutelhanger_kr/preview_top.png)
+
+![KR perspectief](sleutelhanger_kr/preview_persp.png)
+
 ## LEGO achtbaan-looping
 
 Map: [`lego_looping/`](lego_looping/)
